@@ -49,7 +49,7 @@ def dtws(size,pm_means): #Should we take in account the neighboroung time points
     return dtw
 
 # Get weighting for each row of grid
-def dtw_weights(size):
+def dtw_weights_old(size):
     if size % 2 == 0: 
         my_list = np.arange(0,size+1)
         my_list = np.delete(my_list,int(size/2))/size
@@ -61,6 +61,9 @@ def dtw_weights(size):
         my_list[(size+1)//2-1 : (size+1)//2+1] = [average] # Replace the two middle elements with the calculated average
         my_list = np.delete(my_list,int(size/2))
     return my_list
+
+def dtw_weights(size):
+    return np.array([i / (size - 1) for i in range(size)])
 
 # Straighten lines
 def straighten(dtw_dist,old_line):
